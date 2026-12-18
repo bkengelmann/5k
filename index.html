@@ -196,6 +196,7 @@ textarea { width: 100%; min-height: 70px; background: rgba(40,12,8,.3); border: 
 (function () {
   var el = document.getElementById('apo'); if (!el) return;
   var v = el.querySelector('video'), done = false, url = null, timer = null;
+  var key = 'apo-seen:' + location.pathname.replace(/[^\/]*$/, '');
   function bye() {
     if (done) return; done = true; clearTimeout(timer);
     try { v.pause(); } catch (e) {}
@@ -204,10 +205,10 @@ textarea { width: 100%; min-height: 70px; background: rgba(40,12,8,.3); border: 
   }
   try {
     var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-    if ((nav && nav.type === 'reload') || sessionStorage.getItem('apo-seen') ||
+    if ((nav && nav.type === 'reload') || sessionStorage.getItem(key) ||
         (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) ||
         /[?&]noopener\b/.test(location.search)) { el.parentNode.removeChild(el); return; }
-    sessionStorage.setItem('apo-seen', '1');
+    sessionStorage.setItem(key, '1');
   } catch (e) {}
   el.hidden = false;
   el.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); bye(); });
@@ -234,6 +235,7 @@ textarea { width: 100%; min-height: 70px; background: rgba(40,12,8,.3); border: 
 })();
 </script>
 <!-- app-opener:end -->
+
 
 
 
