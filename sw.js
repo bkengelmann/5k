@@ -1,5 +1,5 @@
 // Chalk Line offline cache. Bump VERSION when the app changes.
-const VERSION = 'chalkline-2026-12-07a';
+const VERSION = 'chalkline-2026-12-07a-op1';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'fonts/bebas-neue.woff2', 'fonts/permanent-marker.woff2'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
